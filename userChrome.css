@@ -5851,3 +5851,141 @@
     }
   }
 }
+
+
+/* --- Nova compatibility (Firefox 162+, browser.nova.enabled can no longer be turned off) --- */
+
+
+@media (-moz-mac-tahoe-theme) {
+  /* Restore the Proton geometry the theme was built on */
+  :root {
+    --tab-min-height: 36px !important;
+    --tab-margin-block: 4px !important;
+    --tab-group-label-size: 24px !important;
+    --tab-group-label-padding: 4px !important;
+    --tab-content-button-size: 24px !important;
+    --tab-content-button-padding: var(--tab-close-button-padding) !important;
+
+    /* Nova fills every tab with a button color, the theme paints its own */
+    --tab-background-color: transparent !important;
+    --tab-background-color-hover: color-mix(in srgb, currentColor 11%, transparent) !important;
+    --tab-border-color: transparent !important;
+    --tab-border-color-hover: transparent !important;
+    --tab-box-shadow-selected: none !important;
+
+    /* Nova adds a gap between urlbar components and overhang when open, the theme spaces them itself */
+    --urlbar-component-gap: 0px !important;
+    --urlbar-background-overhang-open: 0px !important;
+    --urlbar-icon-padding: calc((var(--urlbar-height) - 20px) / 2) !important;
+  }
+
+  :root[uidensity="compact"] {
+    --tab-min-height: 29px !important;
+  }
+
+  /* Nova draws the container line as an absolutely positioned bar with borders, keep the theme's dot in flow */
+  .tabbrowser-tab[usercontextid] .tab-context-line {
+    position: static !important;
+    inset: auto !important;
+    border: none !important;
+  }
+
+  /* Nova's tab-background has a 1px transparent border, it must not push the content around */
+  .tab-background {
+    border: none !important;
+    background-clip: border-box !important;
+  }
+
+  /* Urlbar results popover: now anchor positioned with negative margins and no inline padding */
+  #urlbar>.urlbarView:popover-open,
+  #urlbar[open]>.urlbarView {
+    inset-inline: -92px !important;
+    width: auto !important;
+    margin: 6px 0 0 !important;
+    padding: 10px !important;
+    box-sizing: border-box !important;
+    /* Liquid glass, same recipe as the popup menus */
+    background: var(--liquid-panel-bg) !important;
+    backdrop-filter: blur(24px) saturate(1.8) !important;
+    border: .5px solid light-dark(rgba(255, 255, 255, .40), rgba(255, 255, 255, .18)) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--bs1) !important;
+  }
+
+  #urlbar[open]>.urlbarView>.urlbarView-results {
+    padding: 0 !important;
+  }
+
+  /* Nova outlines the open input container, the theme has its own focus ring */
+  #urlbar .urlbar-input-container,
+  #urlbar[open] .urlbar-input-container,
+  #urlbar[open][focused] .urlbar-input-container {
+    outline: none !important;
+    margin: 0 !important;
+  }
+
+  #urlbar>.urlbar-input-container {
+    column-gap: 0 !important;
+  }
+
+  /* Safari-like radii: big panel, softer rows (content-box clip eats the gutter) */
+  /* Pixel measured against Safari: rows 57.5px pitch where ours were 90px (ratio 0.64 of 65px),
+     corner radius 15px vs ours 20px (ratio 0.75 of 18px) */
+  :root {
+    --urlbarview-row-min-height: 33.5px !important;
+    --urlbarview-row-padding-block: 0px !important;
+  }
+
+  #urlbar#urlbar .urlbarView-row {
+    border-radius: 13.5px !important;
+  }
+
+  #urlbar .urlbarView-row:not([type="tip"], [type="dynamic"]) {
+    min-height: 33.5px !important;
+  }
+
+  /* Favicon badges (history clock, bookmark star...) are link colored, white on a highlighted row */
+  #urlbar .urlbarView-row:is([selected], :hover) .urlbarView-type-icon {
+    fill: #fff !important;
+    stroke: #fff !important;
+  }
+
+  /* Three-dot button on a highlighted row */
+  #urlbar .urlbarView-row:is([selected], [menu-trigger], :hover) .urlbarView-button-result-menu {
+    background-color: rgba(255, 255, 255, .22) !important;
+    color: #fff !important;
+  }
+
+  /* Result menu: concentric radii */
+  :is(panel-list.urlbarView-result-menu, panel-list.urlbarView-result-menu panel-list) {
+    border-radius: 14px !important;
+    padding: 4px !important;
+    min-width: 0 !important;
+    backdrop-filter: blur(24px) saturate(1.8) !important;
+    --panel-list-padding-block: 4px;
+    --panel-item-button-margin: 0;
+    --panel-item-button-padding: 3px 10px;
+    --panel-item-button-padding-inline-start: 10px;
+    --panel-item-button-padding-inline-start-offset: 0px;
+  }
+
+  /* The tokens live on the panel-item host itself, so they have to be set there */
+  panel-list.urlbarView-result-menu panel-item {
+    --panel-item-button-margin: 0 !important;
+    --panel-item-button-padding: 4px 12px !important;
+    --panel-item-button-padding-inline-start: 12px !important;
+    --panel-item-button-padding-inline-start-offset: 0px !important;
+    --panel-item-button-border-radius: 10px !important;
+    --panel-menuitem-margin: 0 !important;
+    --panel-menuitem-margin-inline: 0px !important;
+    --panel-menuitem-padding: 4px 12px !important;
+    --panel-menuitem-padding-inline: 12px !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+
+  panel-item.urlbarView-result-menuitem {
+    --panel-item-button-border-radius: 10px !important;
+    border-radius: 10px !important;
+  }
+}
