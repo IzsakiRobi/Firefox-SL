@@ -16,7 +16,8 @@ A Safari-like Firefox theme for macOS, with translucent toolbars and menus.
 2. In `about:profiles`, open the active profile's **Root Directory** using **Show in Finder**.
 3. Quit Firefox, back up any existing `chrome` folder, then copy the extracted `chrome` folder into the profile root.
 4. In `about:config`, set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true`. Nova can no longer be turned off in Firefox 162, so `browser.nova.enabled` is not needed anymore.
-5. Fully restart Firefox.
+5. For the translucent, frosted window like in Safari, set also `browser.tabs.allow_transparent_browser` to `true`, so the pages can be see-through, and set `widget.macos.sidebar-blend-mode.behind-window` to `true` (create it as Boolean if it is missing), so the desktop shows through the window, not only the window own content.
+6. Fully restart Firefox.
 
 The Home page's Nova design can remain enabled with `browser.newtabpage.activity-stream.nova.enabled` set to `true`.
 
