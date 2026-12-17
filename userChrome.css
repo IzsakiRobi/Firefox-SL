@@ -1081,8 +1081,16 @@
     padding-inline-end: 5px !important;
 
     .urlbar-input {
+      --sl-placeholder-half-width: 107px;
+      transition: text-indent .3s cubic-bezier(.3, 0, .2, 1) !important;
+
       #urlbar:not([focused], [usertyping]) & {
         text-align: center !important;
+      }
+
+      #urlbar:not([open], [focused], [usertyping]) &:placeholder-shown {
+        text-align: left !important;
+        text-indent: max(0px, calc(50% - var(--sl-placeholder-half-width))) !important;
       }
 
       &::placeholder {
