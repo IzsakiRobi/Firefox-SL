@@ -1,4 +1,4 @@
-# Firefox-SL v1.6
+# Firefox-SL v1.6.2
 
 **Updated for the Nova design in Firefox 162 · Optimized for Firefox 162.**
 
@@ -12,7 +12,7 @@ A Safari-like Firefox theme for macOS, with translucent toolbars and menus.
 
 ## Install
 
-1. Download and extract [Firefox-SL-v1.6.zip](https://github.com/IzsakiRobi/Firefox-SL/releases/download/v1.6/Firefox-SL-v1.6.zip).
+1. Download and extract [Firefox-SL-v1.6.2.zip](https://github.com/IzsakiRobi/Firefox-SL/releases/download/v1.6.2/Firefox-SL-v1.6.2.zip).
 2. In `about:profiles`, open the active profile's **Root Directory** using **Show in Finder**.
 3. Quit Firefox, back up any existing `chrome` folder, then copy the extracted `chrome` folder into the profile root.
 4. In `about:config`, set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true`. Nova can no longer be turned off in Firefox 162, so `browser.nova.enabled` is not needed anymore.

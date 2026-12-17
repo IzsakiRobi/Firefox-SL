@@ -16,26 +16,21 @@
     --newtab-background-color-secondary: transparent !important;
     --border-color-interactive: var(--in-content-box-border-color) !important;
 
-    --button-background-color-primary: var(--color-accent-primary) !important;
-    --button-background-color-primary-hover: var(--color-accent-primary-hover) !important;
-    --button-background-color-primary-active: var(--color-accent-primary-active) !important;
+    --sl-accent: AccentColor;
+    --sl-accent-hover: color-mix(in srgb, AccentColor 90%, #fff);
+    --sl-accent-active: color-mix(in srgb, AccentColor 90%, #000);
+    --sl-focus: light-dark(color-mix(in srgb, AccentColor 55%, transparent), color-mix(in srgb, AccentColor 45%, #555));
 
     --newtab-primary-action-background: var(--color-accent-primary) !important;
-    --color-accent-primary: AccentColor !important;
-    --color-accent-primary-hover: color-mix(in srgb, AccentColor 90%, #fff) !important;
-    --color-accent-primary-active: color-mix(in srgb, AccentColor 90%, #000) !important;
-    --color-accent-primary-selected: AccentColor !important;
     --button-text-color-primary: #fff !important;
     --border-color: rgba(105, 105, 105, .2) !important;
     --in-content-box-border-color: light-dark(rgba(0, 0, 0, .2), rgba(225, 225, 225, .2)) !important;
-    --focus-outline-color: light-dark(color-mix(in srgb, AccentColor 55%, transparent), color-mix(in srgb, AccentColor 45%, #555)) !important;
 
     @media -moz-pref("gwt.ac") {
-      --color-accent-primary: light-dark(var(--bg0), color-mix(in srgb, var(--bg0) 90%, #000)) !important;
-      --color-accent-primary-hover: light-dark(color-mix(in srgb, var(--bg0) 90%, #fff), color-mix(in srgb, var(--bg0) 80%, #fff)) !important;
-      --color-accent-primary-active: light-dark(color-mix(in srgb, var(--bg0) 90%, #000), color-mix(in srgb, var(--bg0) 80%, #000)) !important;
-      --color-accent-primary-selected: light-dark(var(--bg0), color-mix(in srgb, var(--bg0) 90%, #000)) !important;
-      --focus-outline-color: light-dark(color-mix(in srgb, var(--bg0) 55%, transparent), color-mix(in srgb, var(--bg0) 45%, #555)) !important;
+      --sl-accent: light-dark(var(--bg0), color-mix(in srgb, var(--bg0) 90%, #000));
+      --sl-accent-hover: light-dark(color-mix(in srgb, var(--bg0) 90%, #fff), color-mix(in srgb, var(--bg0) 80%, #fff));
+      --sl-accent-active: light-dark(color-mix(in srgb, var(--bg0) 90%, #000), color-mix(in srgb, var(--bg0) 80%, #000));
+      --sl-focus: light-dark(color-mix(in srgb, var(--bg0) 55%, transparent), color-mix(in srgb, var(--bg0) 45%, #555));
     }
 
     @media not -moz-pref("gwt.atbc") {
@@ -44,6 +39,66 @@
 
     :-moz-window-inactive {
       --bg7: color-mix(in srgb, #777, transparent 75%);
+    }
+  }
+
+  @-moz-document url-prefix("about:"), regexp("chrome:\/\/(?!devtools).*") {
+    * {
+      --color-accent-primary: var(--sl-accent) !important;
+      --color-accent-primary-hover: var(--sl-accent-hover) !important;
+      --color-accent-primary-active: var(--sl-accent-active) !important;
+      --color-accent-primary-selected: var(--sl-accent) !important;
+      --button-background-color-primary: var(--sl-accent) !important;
+      --button-background-color-primary-hover: var(--sl-accent-hover) !important;
+      --button-background-color-primary-active: var(--sl-accent-active) !important;
+      --focus-outline-color: var(--sl-focus) !important;
+
+      /* ----- Nova overrides ----- */
+      @media -moz-pref("browser.nova.enabled") {
+        --background-color-information: color-mix(in srgb, var(--sl-accent) 15%, transparent) !important;
+        --icon-color-information: var(--sl-accent) !important;
+        --icon-color-accent-primary-desaturated: color-mix(in srgb, var(--sl-accent) 40%, #888) !important;
+        --button-background-color-primary-disabled: color-mix(in srgb, var(--sl-accent) 45%, #888) !important;
+        --button-background-color-hover: color-mix(in srgb, currentColor 10%, transparent) !important;
+        --button-background-color-active: color-mix(in srgb, currentColor 17%, transparent) !important;
+        --button-border-color: var(--border-color-interactive) !important;
+        --text-color: CanvasText !important;
+        --button-text-color: CanvasText !important;
+        --info-bar-border-color: var(--border-color-deemphasized) !important;
+
+        --button-border-radius: 8px !important;
+        --page-nav-button-border-radius: 8px !important;
+        --page-nav-button-border-radius-focused: 8px !important;
+        --panel-menuitem-border-radius: 8px !important;
+        --card-border-radius: 12px !important;
+
+        --color-gray-0: #fcfcfc !important;
+        --color-gray-05: #f7f7f7 !important;
+        --color-gray-10: #eeeeee !important;
+        --color-gray-15: #e3e3e3 !important;
+        --color-gray-20: #d6d6d6 !important;
+        --color-gray-25: #c7c7c7 !important;
+        --color-gray-30: #b7b7b7 !important;
+        --color-gray-35: #a5a5a5 !important;
+        --color-gray-40: #939393 !important;
+        --color-gray-45: #808080 !important;
+        --color-gray-50: #676767 !important;
+        --color-gray-55: #515151 !important;
+        --color-gray-60: #3f3f3f !important;
+        --color-gray-65: #303030 !important;
+        --color-gray-70: #252525 !important;
+        --color-gray-75: #1c1c1c !important;
+        --color-gray-80: #161616 !important;
+        --color-gray-85: #131313 !important;
+        --color-gray-90: #121212 !important;
+
+        @media (prefers-color-scheme: dark) {
+          @media not -moz-pref("gwt.atbc") {
+            --color-gray-80: #282828 !important;
+            --color-gray-90: #202121 !important;
+          }
+        }
+      }
     }
   }
 
