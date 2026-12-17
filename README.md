@@ -22,4 +22,4 @@ The Home page's Nova design can remain enabled with `browser.newtabpage.activity
 
 To disable content appearing under the translucent toolbar, create the Boolean preference `sl.content-under-toolbar.disabled` in `about:config` and set it to `true`, then restart Firefox.
 
-To make the page scrollbar start below the toolbar too, create the Boolean preference `sl.content-scrollbar-offset` in `about:config` and set it to `true`, then restart Firefox. With this the page body scrolls instead of the whole page, so some sites can behave little different (scroll restore, infinite scroll, anchor links).
+To make the page scrollbar start below the toolbar too, create the Boolean preference `sl.content-scrollbar-offset` in `about:config` and set it to `true`, then restart Firefox. With this the page body scrolls instead of the whole page, so some sites can behave little different (scroll restore, infinite scroll, anchor links). Also the content not slide anymore under the translucent toolbar, it is cut at the toolbar edge, so you lose the see-through effect, it is one or the other.
