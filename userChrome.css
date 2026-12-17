@@ -3475,6 +3475,8 @@
 
   #downloadsPanel {
     --downloads-safari-width: 520px;
+    --downloads-gap: 12px;
+    --downloads-edge-end: 13px;
 
     --downloads-safari-pill-bg: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.12));
     --downloads-safari-pill-bg-hover: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.20));
@@ -3502,21 +3504,37 @@
   #downloadsPanel-mainView {
     box-sizing: border-box !important;
     min-height: 0 !important;
-    padding: 11px 16px 12px !important;
+    padding: 11px var(--downloads-edge-end) 12px var(--downloads-gap) !important;
     position: relative !important;
     color: var(--downloads-safari-text) !important;
   }
 
   #downloadsPanel-mainView::before {
-    content: "Downloads";
+    content: "";
     display: block;
-    margin: 0 64px 9px !important;
-    min-height: 17px !important;
-    color: var(--downloads-safari-muted) !important;
-    font-size: 13px !important;
-    font-weight: 500 !important;
-    line-height: 17px !important;
-    text-align: center !important;
+    height: 17px !important;
+    margin-bottom: 9px !important;
+  }
+
+  #downloadsPanel::before {
+    content: attr(aria-label);
+    position: absolute;
+    top: 11px;
+    inset-inline: 80px;
+    z-index: 3;
+    overflow: hidden;
+    color: var(--downloads-safari-muted);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 17px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  #downloadsPanel:has(.panel-viewstack> :is(#downloadsPanel-blockedSubview, #downloadsPanel-privateBrowsing))::before {
+    display: none;
   }
 
   #downloadsPanel-mainView>.panel-view-body-unscrollable {
@@ -3537,7 +3555,7 @@
     min-height: 42px !important;
     height: 42px !important;
     margin: 0 !important;
-    padding: 0 4px 0 0 !important;
+    padding: 0 !important;
     border-radius: 8px !important;
     background: transparent !important;
     color: var(--downloads-safari-text) !important;
@@ -3549,8 +3567,12 @@
 
   #downloadsListBox>richlistitem>.downloadMainArea {
     min-height: 42px !important;
-    padding: 0 7px 0 8px !important;
+    padding: 0 !important;
     border-radius: 8px !important;
+  }
+
+  #downloadsListBox>richlistitem>toolbarseparator {
+    display: none !important;
   }
 
   #downloadsPanel #downloadsListBox>richlistitem:hover,
@@ -3572,7 +3594,7 @@
   #downloadsListBox .downloadTypeIcon {
     width: 24px !important;
     height: 24px !important;
-    margin-inline-end: 11px !important;
+    margin-inline: 0 var(--downloads-gap) !important;
     opacity: 0.72 !important;
   }
 
@@ -3598,7 +3620,7 @@
 
   #downloadsListBox .downloadProgress {
     height: 4px !important;
-    margin: 2px 14px 1px 0 !important;
+    margin: 2px 0 1px !important;
     border-radius: 999px !important;
     background-color: light-dark(rgba(0, 0, 0, 0.13), rgba(255, 255, 255, 0.18)) !important;
   }
@@ -3624,7 +3646,7 @@
     min-width: 22px !important;
     width: 22px !important;
     height: 22px !important;
-    margin-inline-start: 6px !important;
+    margin-inline: var(--downloads-gap) 0 !important;
     padding: 0 !important;
     border: 0 !important;
     border-radius: 999px !important;
@@ -3646,10 +3668,10 @@
   #downloadsFooter {
     position: absolute !important;
     top: 9px !important;
-    inset-inline-end: 10px !important;
+    inset-inline-end: calc(var(--downloads-edge-end) - 3px) !important;
     margin: 0 !important;
-    width: 58px !important;
-    min-width: 58px !important;
+    width: 28px !important;
+    min-width: 28px !important;
     height: 22px !important;
     z-index: 2 !important;
   }
@@ -3662,8 +3684,8 @@
 
   #downloadsFooter>stack,
   #downloadsFooterButtons {
-    width: 58px !important;
-    min-width: 58px !important;
+    width: 28px !important;
+    min-width: 28px !important;
     height: 22px !important;
   }
 
@@ -3675,8 +3697,8 @@
     box-sizing: border-box !important;
     min-height: 22px !important;
     height: 22px !important;
-    min-width: 58px !important;
-    width: 58px !important;
+    min-width: 28px !important;
+    width: 28px !important;
     border-radius: 7px !important;
     background: var(--downloads-safari-pill-bg) !important;
     color: transparent !important;
@@ -3709,15 +3731,17 @@
   }
 
   #downloadsHistory>.button-box>.button-text::before {
-    content: "All..." !important;
-    color: var(--downloads-safari-muted) !important;
-    font-size: 11px !important;
-    font-weight: 500 !important;
-    line-height: 22px !important;
+    content: "" !important;
+    display: block !important;
+    width: 13px !important;
+    height: 22px !important;
+    margin-inline: auto !important;
+    background-color: var(--downloads-safari-muted) !important;
+    mask: url("Icons/Downloads-All.svg") center / 13px no-repeat !important;
   }
 
   #downloadsHistory:hover>.button-box>.button-text::before {
-    color: var(--downloads-safari-text) !important;
+    background-color: var(--downloads-safari-text) !important;
   }
 
   #placesToolbar {
