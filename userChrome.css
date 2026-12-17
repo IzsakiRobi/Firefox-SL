@@ -1053,11 +1053,15 @@
     height: 36px !important;
     border: none !important;
     border-radius: 50px !important;
-    background: var(--bg5) !important;
-    box-shadow: var(--bs3) !important;
+    background: light-dark(rgba(255, 255, 255, .85), var(--bg5)) !important;
+    box-shadow: 0 0 0 2px light-dark(rgba(0, 0, 0, .14), rgba(255, 255, 255, .18)), 0 1px 4px 1px rgba(0, 0, 0, .1) !important;
     outline-style: solid !important;
     outline-color: transparent !important;
     outline-width: 18px !important;
+
+    :root:-moz-window-inactive & {
+      background: var(--bg5) !important;
+    }
 
     #urlbar[focused] & {
       outline-color: var(--focus-outline-color) !important;

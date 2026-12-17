@@ -229,6 +229,23 @@
         overflow: auto !important;
       }
     }
+
+    @media -moz-pref("sl.content-scrollbar-offset") {
+      @-moz-document regexp("(?!moz-extension:|about:|chrome:|view-source:).*") {
+        html:root:not(:fullscreen) {
+          height: 100vh !important;
+          overflow: hidden !important;
+
+          > body {
+            box-sizing: border-box !important;
+            height: 100% !important;
+            min-height: 0 !important;
+            margin-block: 0 !important;
+            overflow: auto !important;
+          }
+        }
+      }
+    }
   }
 
 
